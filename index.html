@@ -150,7 +150,58 @@ ul.awards li small{color:var(--muted)}
 .links{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
 footer{padding-block:32px;border-top:1px solid var(--rule);font:400 12px var(--mono);color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Annual editions follow the visitor's calendar and existing color scheme. */
+:root[data-season] {
+  --grid:transparent;
+  --body:-apple-system,BlinkMacSystemFont,"IBM Plex Sans",sans-serif;
+}
+:root[data-season="christmas"] {
+  --paper:light-dark(#faf9f4,#0b1916);
+  --sheet:light-dark(#fffefa,#13251f);
+  --ink:light-dark(#11392e,#f2f5eb);
+  --accent:light-dark(#126046,#8cdebe);
+  --accent-soft:light-dark(#e2efe7,#193a30);
+  --signal:light-dark(#b52a36,#ff9092);
+}
+:root[data-season="newyear"] {
+  --paper:light-dark(#f5f6fb,#090e21);
+  --sheet:light-dark(white,#141b34);
+  --ink:light-dark(#141d41,#f4f6ff);
+  --accent:light-dark(#354ca2,#a6baff);
+  --accent-soft:light-dark(#e6eafa,#212d57);
+  --signal:light-dark(#915916,#ffce83);
+}
+.edition,.edition svg{display:none}
+[data-season] .edition{display:flex;align-items:center;gap:14px;color:var(--accent);font:italic 26px/1.15 var(--display)}
+[data-season="christmas"] .fir,[data-season="newyear"] .burst{display:block;width:64px;height:64px}
+[data-season] .hero{padding-block:36px 56px}
+[data-season] .hero h1{letter-spacing:-.035em;text-wrap:balance}
+[data-season] .status{background:none;border:0;padding:0}
+[data-season] .status i{animation:none}
+[data-season] .hero figure{margin:0;background:none;border:0;padding:0}
+[data-season] .hero img{box-shadow:0 5px 0 var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  .edition path.ribbon{stroke-dasharray:1;animation:unroll 1.2s ease-out}
+  @keyframes unroll{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
 </style>
+<script>
+function refreshEdition(){
+  const now = new Date(), month = now.getMonth()+1, day = now.getDate();
+  const root = document.documentElement;
+  if(month===12 && day<=26) root.dataset.season='christmas';
+  else if(month===12 || (month===1 && day<=7)) root.dataset.season='newyear';
+  else delete root.dataset.season;
+  const greeting = document.querySelector('.edition span');
+  if(greeting) greeting.textContent = root.dataset.season==='christmas'
+    ? 'Merry Christmas' : 'Happy New Year · '+(now.getFullYear()+(month===12?1:0));
+}
+refreshEdition();
+document.addEventListener('DOMContentLoaded',refreshEdition);
+document.addEventListener('visibilitychange',refreshEdition);
+setInterval(refreshEdition,60000);
+</script>
 </head>
 <body>
 
@@ -158,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <a class="mark" href="#top">syed<span> </span>omer<span> </span>ali</a>
     <nav aria-label="Sections"><ul>
-      <li><a href="#research">Interest</a></li>
+      <li><a href="#interests">Interests</a></li>
       <li><a href="#projects">Projects</a></li>
       <li class="hide-sm"><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -170,7 +221,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hero">
       <div class="stack">
-        <span class="status"><i></i>Open for challenges - 2026</span>
+        <div class="edition">
+          <svg class="fir" viewBox="0 0 72 72" aria-hidden="true">
+            <path fill="var(--signal)" d="M36 0Q37 9 45 10Q37 11 36 20Q35 11 27 10Q35 9 36 0"/>
+            <path class="ribbon" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M36 21C10 36 57 24 43 31S-1 52 38 42S66 42 35 51S-8 68 59 58"/>
+            <circle cx="49" cy="51" r="3" fill="var(--signal)"/>
+          </svg>
+          <svg class="burst" viewBox="0 0 72 72" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path id="rays" d="M36 4v19m0 26v19M4 36h19m26 0h19"/>
+              <use href="#rays" transform="rotate(45 36 36)"/>
+              <g stroke="var(--signal)">
+                <use href="#rays" transform="translate(36 36) rotate(22.5) scale(.72) translate(-36 -36)"/>
+                <use href="#rays" transform="translate(36 36) rotate(-22.5) scale(.72) translate(-36 -36)"/>
+              </g>
+            </g>
+          </svg>
+          <span></span>
+        </div>
+        <span class="status"><i></i>Open for challenges</span>
         <h1>Security research and software engineering</h1>
         <p class="lede">I'm Syed Omer Ali, an M.S. student at Avila University. <br> My interests center on cybersecurity, AI security, and systems resilience, with a focus on adversarial robustness, data integrity, and protecting resource-constrained intelligent systems.</p>
         <div class="cta">
