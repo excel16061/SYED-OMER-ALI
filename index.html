@@ -186,10 +186,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   @keyframes unroll{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
 
-#brief article{display:grid;grid-template-columns:9rem 1fr;gap:12px;padding-block:20px;border-top:1px solid var(--rule)}
-#brief article p{margin-top:6px;max-width:65ch}
-#brief article .eyebrow{padding-top:4px}
-@media(max-width:640px){#brief article{grid-template-columns:1fr;gap:6px}}
+#brief{background:var(--paper);padding:22px 24px;min-width:0;scroll-margin-top:80px}
+#brief h3{font:500 15px var(--body);margin:0 0 12px}
+#brief article{border-top:1px solid var(--rule);padding-block:10px;font:400 14px/1.45 var(--body)}
+#brief small{display:block;color:var(--muted);font:400 11px/1.6 var(--mono);margin-bottom:4px}
+#brief p{font-size:13px;color:var(--muted);margin-top:4px}
 </style>
 <script>
 function refreshEdition(){
@@ -379,6 +380,16 @@ setInterval(refreshEdition,60000);
           <div class="tags"><span>OpenCV</span><span>ONNX</span><span>Computer vision</span></div>
           <a href="https://github.com/excel16061/HumanActivityRecognition" target="_blank" rel="noopener noreferrer">View repository</a>
         </article>
+        <aside id="brief" aria-labelledby="brief-title">
+          <h3 id="brief-title">Research &amp; project news</h3>
+          <!-- DAILY BRIEF START -->
+          <article>
+            <small>RouteMock · Google · <time datetime="2026-12-07">Dec 7, 2026</time></small>
+            <a href="https://source.android.com/docs/security/bulletin/pixel/2026/2026-12-01?hl=en">Pixel’s December update includes Android and Pixel fixes</a>
+            <p>When comparing RouteMock runs on Pixel phones, log the patch level alongside the Android version.</p>
+          </article>
+          <!-- DAILY BRIEF END -->
+        </aside>
       </div>
     </div>
   </section>
@@ -443,31 +454,6 @@ setInterval(refreshEdition,60000);
           <li><span>2019</span><div>SHA-256 Voting System Hackathon Winner <small>· Badruka Engineering College</small></div></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section id="brief" aria-labelledby="brief-title">
-    <div class="wrap">
-      <!-- DAILY BRIEF START -->
-      <div class="sec-head">
-        <time class="eyebrow" datetime="2026-12-15">December 15, 2026</time>
-        <h2 id="brief-title">Tech brief</h2>
-      </div>
-      <article>
-        <span class="eyebrow">AWS · <time datetime="2026-12-15">Dec 15</time></span>
-        <div>
-          <h3><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/">AWS Private CA can now issue certificates in one call</a></h3>
-          <p>Apps can request a certificate and get its chain in the same response. That removes a polling step when teams bring a fleet of devices online.</p>
-        </div>
-      </article>
-      <article>
-        <span class="eyebrow">Google · <time datetime="2026-12-07">Dec 7</time></span>
-        <div>
-          <h3><a href="https://source.android.com/docs/security/bulletin/pixel/2026/2026-12-01?hl=en">December’s Pixel update covers two security bulletins</a></h3>
-          <p>On supported Pixels, the December 5 patch level covers both Android and Pixel fixes. For mobile testing, record the patch level alongside the Android version.</p>
-        </div>
-      </article>
-      <!-- DAILY BRIEF END -->
     </div>
   </section>
 
