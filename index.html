@@ -42,6 +42,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
 .col{max-width:68ch}
 
 /* nav */
+.skip-link{position:fixed;top:.5rem;left:.5rem;z-index:6;padding:.5rem 1rem;background:var(--paper);color:var(--ink);transform:translateY(calc(-100% - 1rem))}
+.skip-link:focus{transform:none}
 header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .mark{font:500 13px var(--mono);color:var(--ink);text-decoration:none;letter-spacing:.02em}
@@ -210,6 +212,7 @@ setInterval(refreshEdition,60000);
 </script>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to main content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -223,7 +226,7 @@ setInterval(refreshEdition,60000);
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <div class="wrap">
     <div class="hero">
       <div class="stack">
